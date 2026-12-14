@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ছালাতুর রাসূল — বিকল্প ডিজাইন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6eeda; --paper2:#fdf8ec; --card:#fffaf0; --ink:#2e2118; --ink2:#6d5b49;
+  --gold:#a37f2c; --gold2:#c6a355; --goldsoft:#efe3c2; --line:#ddcdaa; --line2:#cbb98d;
+  --accent:#7a5c1e; --shadow:0 10px 30px rgba(90,64,20,.12);
+  --reader-size:18px;
+}
+html[data-theme="sepia"]{--paper:#ead9b8;--paper2:#f3e5c6;--card:#f7ecd2;--ink:#3a2a18;--ink2:#77603f;--gold:#966f1d;--goldsoft:#e6d3a4;--line:#d3ba84;--line2:#bfa26a;--accent:#6f5214;--shadow:0 10px 30px rgba(90,64,20,.18)}
+html[data-theme="dark"]{--paper:#171310;--paper2:#1e1914;--card:#241d16;--ink:#f0e4cb;--ink2:#b8a684;--gold:#c9a45c;--gold2:#dcc084;--goldsoft:#332917;--line:#403423;--line2:#58462c;--accent:#d9b96e;--shadow:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 500px at 50% -120px, var(--goldsoft), transparent 65%),
+  var(--paper);
+  color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;
+  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+input{font:inherit}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+.serif{font-family:"Noto Serif Bengali",serif}
+.arabic{font-family:"Amiri",serif;direction:rtl;text-align:center}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.seal{width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:"Amiri",serif;font-size:19px;background:var(--card)}
+.brand b{font-family:"Noto Serif Bengali",serif;font-size:17px;display:block;line-height:1.2;white-space:nowrap}
+.brand span{font-size:12px;color:var(--ink2);display:block}
+.top-actions{margin-left:auto;display:flex;gap:6px}
+.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink2)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn:active{transform:scale(.96)}
+
+/* hero */
+.hero{text-align:center;padding:38px 0 8px}
+.bismillah{font-family:"Amiri",serif;font-size:clamp(24px,5vw,34px);color:var(--gold);line-height:1.6}
+.hero h1{font-family:"Noto Serif Bengali",serif;font-size:clamp(38px,8vw,64px);line-height:1.15;margin:10px 0 6px;font-weight:800}
+.hero h1 .sah{color:var(--gold);font-size:.55em;vertical-align:.35em}
+.hero .sub{color:var(--ink2);font-size:clamp(15px,2.6vw,18px);margin:0}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px auto;max-width:420px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line2))}
+.orn::after{background:linear-gradient(90deg,var(--line2),transparent)}
+.orn i{width:9px;height:9px;border:1.5px solid var(--gold);transform:rotate(45deg);display:block}
+.orn i+i{width:5px;height:5px;background:var(--gold)}
+.hero-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.hero-meta span{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px}
+.hero-meta b{color:var(--accent)}
+
+/* sections */
+section{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-head h2{font-family:"Noto Serif Bengali",serif;font-size:24px;margin:0;font-weight:700}
+.sec-head p{margin:0;color:var(--ink2);font-size:14px}
+.sec-head .rule{flex:1;height:1px;background:var(--line);align-self:center}
+.sec-head .more{color:var(--accent);font-weight:600;font-size:14px;padding:6px 2px;white-space:nowrap}
+
+/* journey */
+.journey{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.journey::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:13px;pointer-events:none;opacity:.7}
+.journey-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+.journey-top h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:20px}
+.journey-top p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+.prog-pill{border:1px solid var(--line2);color:var(--accent);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap;background:var(--paper2)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px;position:relative}
+.steps::before{content:"";position:absolute;top:26px;left:8%;right:8%;border-top:1.5px dashed var(--line2)}
+.step{position:relative;text-align:center;padding:0 2px 4px;border-radius:12px}
+.step .dot{width:52px;height:52px;margin:0 auto;border-radius:50%;border:1.5px solid var(--line2);background:var(--paper2);display:grid;place-items:center;font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--ink2);position:relative;z-index:1;transition:.2s}
+.step .dot svg{width:22px;height:22px}
+.step b{display:block;margin-top:9px;font-size:14.5px;line-height:1.35;font-family:"Noto Serif Bengali",serif}
+.step small{color:var(--ink2);font-size:12px;display:block;line-height:1.3}
+.step.done .dot{background:var(--gold);border-color:var(--gold);color:#fff8e6}
+.step.current .dot{border-color:var(--gold);color:var(--accent);box-shadow:0 0 0 5px var(--goldsoft)}
+.step:active .dot{transform:scale(.94)}
+.journey-bar{height:6px;background:var(--goldsoft);border-radius:99px;margin-top:18px;overflow:hidden;position:relative}
+.journey-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .5s ease}
+.journey-cta{margin-top:16px;width:100%;background:var(--ink);color:var(--paper2);border-radius:12px;padding:13px;font-weight:700;font-size:16px;position:relative}
+html[data-theme="dark"] .journey-cta{background:var(--gold);color:#241a08}
+
+/* quick */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;transition:.15s}
+.qcard:active{transform:scale(.97)}
+.qcard .qi{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:var(--goldsoft);color:var(--accent);display:grid;place-items:center}
+.qcard .qi svg{width:22px;height:22px}
+.qcard b{font-family:"Noto Serif Bengali",serif;display:block;font-size:15.5px;line-height:1.35}
+.qcard small{color:var(--ink2);font-size:12.5px}
+
+/* continue */
+.continue{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);width:100%;text-align:left}
+.continue .cnum{font-family:"Noto Serif Bengali",serif;font-size:34px;color:var(--gold);border:1px solid var(--line2);width:64px;height:64px;flex:0 0 64px;border-radius:14px;display:grid;place-items:center;background:var(--paper2)}
+.continue h3{margin:0;font-family:"Noto Serif Bengali",serif;font-size:19px}
+.continue p{margin:2px 0 10px;color:var(--ink2);font-size:13.5px}
+.cbar{height:6px;background:var(--goldsoft);border-radius:99px;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.continue .go{margin-left:auto;flex:0 0 auto;background:var(--gold);color:#fff8e6;font-weight:700;padding:11px 18px;border-radius:999px;font-size:15px}
+
+/* search */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
+.search svg{width:19px;height:19px;color:var(--ink2);flex:0 0 auto}
+.search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:16px;outline:none;min-height:36px}
+.search input::placeholder{color:var(--ink2)}
+.search .clear{color:var(--accent);font-weight:600;padding:6px 12px;display:none}
+
+/* chapter groups */
+.group{margin-top:26px}
+.group-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.group-head .gnum{font-family:"Amiri",serif;color:var(--gold);font-size:19px;border:1px solid var(--line2);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 36px;background:var(--card)}
+.group-head h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:19px}
+.group-head p{margin:0;color:var(--ink2);font-size:13px}
+.ch-list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ch-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;border-bottom:1px solid var(--line)}
+.ch-row:last-child{border-bottom:0}
+.ch-row:active{background:var(--paper2)}
+.ch-row .n{font-family:"Noto Serif Bengali",serif;color:var(--gold);font-weight:700;width:34px;flex:0 0 34px;text-align:center;font-size:16px}
+.ch-row .tt{flex:1;min-width:0}
+.ch-row .tt b{font-family:"Noto Serif Bengali",serif;font-size:16.5px;display:block;line-height:1.4;font-weight:600}
+.ch-row .tt small{color:var(--ink2);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-row .meta{color:var(--ink2);font-size:12.5px;white-space:nowrap;text-align:right}
+.ch-row .meta .done-tag{color:var(--accent);font-weight:700;display:block}
+.ch-row .chev{color:var(--line2);flex:0 0 auto}
+.empty{text-align:center;color:var(--ink2);padding:44px 20px;background:var(--card);border:1px dashed var(--line2);border-radius:16px}
+.empty .big{font-family:"Amiri",serif;font-size:34px;color:var(--gold);display:block;margin-bottom:8px}
+
+/* views */
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{padding:30px 0 4px;text-align:center}
+.page-head h2{font-family:"Noto Serif Bengali",serif;font-size:32px;margin:0}
+.page-head p{color:var(--ink2);margin:4px 0 0}
+
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--paper2) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 7px;color:var(--ink2);font-size:13px;font-weight:600;position:relative}
+.nav-btn svg{width:22px;height:22px}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active::before{content:"";position:absolute;top:-1px;width:34px;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+
+/* reader */
+.reader{position:fixed;inset:0;z-index:50;background:var(--paper);overflow-y:auto;display:none;touch-action:pan-y;overscroll-behavior:contain}
+.reader-body.slide-next{animation:slideNext .28s ease}
+.reader-body.slide-prev{animation:slidePrev .28s ease}
+@keyframes slideNext{from{opacity:.25;transform:translateX(38px)}to{opacity:1;transform:none}}
+@keyframes slidePrev{from{opacity:.25;transform:translateX(-38px)}to{opacity:1;transform:none}}
+.swipe-hint{text-align:center;color:var(--ink2);font-size:13px;margin-top:12px}
+.reader.open{display:block;animation:fade .25s ease}
+.reader-bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.reader-bar-in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px}
+.reader-bar .rt{flex:1;min-width:0;text-align:center}
+.reader-bar .rt b{font-family:"Noto Serif Bengali",serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.reader-bar .rt span{font-size:12px;color:var(--ink2)}
+.reader-body{max-width:780px;margin:0 auto;padding:26px 22px 40px}
+.reader-body .kicker{text-align:center;color:var(--gold);font-size:13.5px;font-weight:700;letter-spacing:.04em}
+.reader-body h2{font-family:"Noto Serif Bengali",serif;text-align:center;font-size:clamp(27px,6vw,38px);line-height:1.3;margin:8px 0 4px}
+.reader-body .rmeta{text-align:center;color:var(--ink2);font-size:13.5px}
+.prose{font-family:"Noto Serif Bengali",serif;font-size:var(--reader-size);line-height:1.9;margin-top:16px}
+.prose p{margin:0 0 18px;text-align:justify}
+/* no drop cap: paragraph first letter stays normal size, weight and colour */
+.prose p::first-letter{font-size:inherit;font-weight:inherit;color:inherit;float:none}
+.dua{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:22px 20px;margin:26px 0;position:relative}
+.dua::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:12px;pointer-events:none}
+.dua .dlabel{text-align:center;color:var(--gold);font-weight:700;font-size:13.5px;margin-bottom:10px;position:relative}
+.dua .ar{font-size:calc(var(--reader-size)*1.7);line-height:2;color:var(--ink);position:relative}
+.dua .tr{text-align:center;font-size:calc(var(--reader-size)*.97);line-height:1.85;margin-top:12px;position:relative}
+.dua .mn{text-align:center;color:var(--ink2);font-size:calc(var(--reader-size)*.92);line-height:1.85;margin-top:8px;position:relative}
+.layer-off{display:none!important}
+.refs-head{font-family:"Noto Serif Bengali",serif;font-weight:700;font-size:16px;margin:24px 0 4px;color:var(--accent)}
+.refs-sub{color:var(--ink2);font-size:13px;margin:0 0 10px}
+.refs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.ref-chip b{font-weight:800}
+.ref-chip.pending{border-style:dashed;color:var(--ink2)}
+.dua-ref{display:flex;justify-content:center;margin-top:14px;position:relative}
+.sheet .ref-no{display:inline-block;border:1.5px solid var(--gold);color:var(--accent);background:var(--goldsoft);border-radius:999px;padding:7px 20px;font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:19px;margin:2px 0 14px}
+.sheet .ref-center{text-align:center}
+.sheet .ref-note{color:var(--ink2);font-size:13.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.sheet .close-btn{width:100%;background:var(--ink);color:var(--paper2);border-radius:12px;padding:14px;font-weight:700;font-size:16px;margin-top:14px}
+html[data-theme="dark"] .sheet .close-btn{background:var(--gold);color:#241a08}
+.ref-chip{border:1px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.ref-chip svg{width:14px;height:14px}
+/* slim reader toolbar: small pills in one/two compact rows, no big card */
+.reader-body .orn{margin:12px auto 2px}
+.reader-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;
+  padding:11px 2px;margin:8px 0 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tool-group{display:flex;align-items:center;gap:6px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.seg button{padding:6px 13px;min-height:34px;font-size:14px;font-weight:600;color:var(--ink2);line-height:1.4}
+.seg button.on{background:var(--gold);color:#fff8e6}
+.layer-toggles{display:flex;gap:6px;flex-wrap:wrap}
+.lt{border:1px solid var(--line2);border-radius:999px;padding:6px 13px;min-height:34px;font-size:14px;font-weight:600;color:var(--ink2);background:var(--paper2);line-height:1.4}
+.lt.on{background:var(--goldsoft);color:var(--accent);border-color:var(--gold)}
+.font-ctl{display:flex;align-items:center;gap:5px}
+.font-ctl button{width:34px;height:34px;min-height:34px;padding:0;white-space:nowrap;border:1px solid var(--line2);border-radius:50%;background:var(--paper2);font-weight:700;font-size:14px;line-height:1}
+.font-ctl .fv{min-width:30px;text-align:center;font-weight:700;color:var(--accent);font-size:14.5px}
+.done-btn{width:100%;background:var(--ink);color:var(--paper2);border-radius:12px;padding:14px;font-weight:700;font-size:16px;margin-top:6px}
+html[data-theme="dark"] .done-btn{background:var(--gold);color:#241a08}
+.done-btn.is-done{background:var(--goldsoft);color:var(--accent);border:1px solid var(--gold)}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding-bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;text-align:left}
+.pn.next{text-align:right}
+.pn small{color:var(--ink2);display:block;font-size:12.5px}
+.pn b{font-family:"Noto Serif Bengali",serif;font-size:15.5px;line-height:1.4;display:block;margin-top:2px}
+.pn:disabled{opacity:.4;cursor:default}
+
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:none}
+.sheet-wrap.open{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(30,20,8,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper2);border-radius:22px 22px 0 0;border-top:1px solid var(--line2);max-height:82vh;overflow-y:auto;animation:up .28s ease;
+  padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-in{max-width:640px;margin:0 auto;padding:14px 24px 6px}
+.grab{width:44px;height:4px;border-radius:99px;background:var(--line2);margin:2px auto 16px}
+.sheet h3{font-family:"Noto Serif Bengali",serif;margin:0 0 4px;font-size:22px;text-align:center}
+.sheet .ssub{text-align:center;color:var(--ink2);font-size:13.5px;margin:0 0 14px}
+.sheet p.body{font-family:"Noto Serif Bengali",serif;line-height:1.9;font-size:16.5px;margin:0 0 14px;text-align:justify}
+.about-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.about-row span{color:var(--ink2)}
+.about-row b{font-family:"Noto Serif Bengali",serif;text-align:right}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--paper2);padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;z-index:70;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:44px;text-align:center;color:var(--ink2);font-size:13.5px;line-height:1.9}
+footer .serif{color:var(--accent);font-size:15px}
+
+@media(max-width:640px){
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  .steps::before{display:none}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .continue{flex-wrap:wrap}
+  .continue .go{margin-left:0;width:100%;text-align:center}
+  .reader-body{padding:18px 18px 40px}
+  .hero{padding-top:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">ص</div>
+      <div><b>ছালাতুর রাসূল (ছাঃ)</b><span>সহীহ পদ্ধতিতে ছালাতের বিবরণ</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="থিম বদলাও"></button>
+      <button class="icon-btn" id="aboutBtn" aria-label="বই সম্পর্কে"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <div class="view active" id="view-home">
+    <div class="hero">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>ছালাতুর রাসূল <span class="sah">(ছাঃ)</span></h1>
+      <p class="sub">রাসূলুল্লাহ (ছাঃ)-এর ছালাতের পদ্ধতি — কুরআন ও সহীহ হাদীছের আলোকে</p>
+      <div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-meta">
+        <span><b id="metaChapters">—</b> অধ্যায়</span>
+        <span><b>৬</b> ধাপে পুরো ছালাত</span>
+        <span>আরবি · উচ্চারণ · অর্থ</span>
+      </div>
+    </div>
+
+    <section aria-label="ছালাতের ধাপ">
+      <div class="journey">
+        <div class="journey-top">
+          <div>
+            <h3>ছালাতের ধাপ</h3>
+            <p>তাকবীর থেকে সালাম — একে একে শিখুন, ধাপে চাপ দিলেই বিস্তারিত খুলবে</p>
+          </div>
+          <div class="prog-pill" id="journeyPill">০/৬ শেষ</div>
+        </div>
+        <div class="steps" id="stepsRow"></div>
+        <div class="journey-bar"><i id="journeyBar" style="width:0%"></i></div>
+        <button class="journey-cta" id="journeyCta">প্রথম ধাপ থেকে শুরু করুন</button>
+      </div>
+    </section>
+
+    <section aria-label="দ্রুত দরকার">
+      <div class="sec-head"><h2>দ্রুত দরকার</h2><div class="rule"></div><p>যা এখনই লাগতে পারে</p></div>
+      <div class="quick" id="quickRow"></div>
+    </section>
+
+    <section aria-label="পড়া চালিয়ে যান">
+      <div class="sec-head"><h2>পড়া চালিয়ে যান</h2><div class="rule"></div></div>
+      <button class="continue" id="continueCard"></button>
+    </section>
+
+    <section aria-label="অধ্যায় খুঁজুন">
+      <div class="sec-head"><h2>অধ্যায় খুঁজুন</h2><div class="rule"></div>
+        <button class="more" data-goto="chapters">সব অধ্যায় ›</button></div>
+      <div class="search">
+        <span id="searchIcon"></span>
+        <input id="homeSearch" type="search" placeholder="যেমন: রুকু, অযু, জানাযা…" aria-label="অধ্যায় খুঁজুন">
+      </div>
+      <div id="homeGroups"></div>
+    </section>
+
+    <footer>
+      <div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="serif">প্রফেসর ড. মুহাম্মাদ আসাদুল্লাহ আল-গালিব</div>
+      হাদীছ ফাউণ্ডেশন বাংলাদেশ
+    </footer>
+  </div>
+
+  <!-- STEPS -->
+  <div class="view" id="view-steps">
+    <div class="page-head">
+      <h2>ছালাতের ধাপ</h2>
+      <p>এক রাক‘আতের পুরো যাত্রা, ক্রমানুসারে</p>
+      <div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="journey" style="margin-top:6px">
+      <div class="journey-top">
+        <div><h3>আপনার অগ্রগতি</h3><p id="stepsSub">ধাপ শেষ করে “শেষ করেছি” চাপুন</p></div>
+        <div class="prog-pill" id="journeyPill2">০/৬ শেষ</div>
+      </div>
+      <div class="journey-bar"><i id="journeyBar2" style="width:0%"></i></div>
+    </div>
+    <div id="stepsList" style="margin-top:18px"></div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="view" id="view-chapters">
+    <div class="page-head">
+      <h2>অধ্যায়সমূহ</h2>
+      <p id="chaptersSub">বইয়ের ক্রম অনুযায়ী সাজানো</p>
+      <div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="search">
+      <span id="searchIcon2"></span>
+      <input id="chapterSearch" type="search" placeholder="অধ্যায়ের নাম লিখুন…" aria-label="অধ্যায় খুঁজুন">
+      <button class="clear" id="clearSearch">মুছুন</button>
+    </div>
+    <div id="allGroups"></div>
+  </div>
+
+  <!-- BOOKMARKS -->
+  <div class="view" id="view-bookmarks">
+    <div class="page-head">
+      <h2>বুকমার্ক</h2>
+      <p>পরে পড়ার জন্য রেখে দেওয়া অধ্যায়</p>
+      <div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div id="bookmarkList"></div>
+  </div>
+</main>
+
+<nav class="bottomnav" aria-label="প্রধান মেনু">
+  <div class="bottomnav-in" id="bottomNav"></div>
+</nav>
+
+<!-- READER -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="পড়ার পাতা">
+  <div class="reader-bar">
+    <div class="reader-bar-in">
+      <button class="icon-btn" id="readerBack" aria-label="ফিরে যান"></button>
+      <div class="rt"><b id="readerTitle"></b><span id="readerGroup"></span></div>
+      <button class="icon-btn" id="readerBookmark" aria-label="বুকমার্ক"></button>
+    </div>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</div>
+
+<!-- SHEET -->
+<div class="sheet-wrap" id="sheetWrap">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true"><div class="sheet-in" id="sheetIn"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- icons ---------- */
+var I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  bookmarkFill:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.5 1.5M18 18l1.5 1.5M19.5 4.5 18 6M6 18l-1.5 1.5"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+  drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',
+  hands:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21v-7a2 2 0 0 1 4 0v-5a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v3c0 2.5-2 4-4.5 4z"/><path d="M7 14H5a2 2 0 0 1-2-2V8"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+  ref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6l1.5-1.5"/></svg>'
+};
+
+/* ---------- data : book structure, representative sample text ---------- */
+var STEPS = [
+ {id:'s1', t:'তাকবীরে তাহরীমা', sub:'ছালাতের শুরু', mins:3,
+  paras:['ছালাত শুরু হয় তাকবীরে তাহরীমা দিয়ে। কিবলামুখী হয়ে দাঁড়িয়ে দুই হাত কাঁধ বা কানের লতি পর্যন্ত উঠিয়ে “আল্লাহু আকবার” বলতে হয়। এর মাধ্যমে দুনিয়াবী সব কাজ থেকে বিচ্ছিন্ন হয়ে বান্দা আল্লাহর সামনে দাঁড়িয়ে যায়।',
+         'তাকবীরের পর ডান হাত বাম হাতের উপর রেখে বুকের উপর বাঁধতে হয়। দৃষ্টি থাকবে সিজদার জায়গায়, মন থাকবে বিনয়ী ও একাগ্র।'],
+  dua:{label:'ছানা (শুরুর দুআ)', ar:'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ',
+   tr:'সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তা‘আলা জাদ্দুকা, ওয়া লা ইলাহা গাইরুকা।',
+   mn:'হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ঘোষণা করছি। আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ এবং আপনি ছাড়া কোনো সত্য উপাস্য নেই।',ref:{b:'সহীহ মুসলিম',c:'কিতাবুছ ছালাত',n:'399',d:'উমার (রাঃ) তাকবীরের পর এই ছানা পড়তেন — সহীহ মুসলিমে বর্ণিত।'}},
+  refs:[{b:'সহীহ বুখারী',c:'কিতাবুল আযান',n:'631',d:'“তোমরা আমাকে যেভাবে ছালাত আদায় করতে দেখেছ, সেভাবে ছালাত আদায় করো।” তাকবীরসহ পুরো ছালাতের পদ্ধতির মূল দলীল এই হাদীস।'},{b:'সহীহ বুখারী',n:'6008'},{b:'সহীহ বুখারী',n:'7246'},{b:'মিশকাতুল মাসাবীহ',n:'683'}]},
+ {id:'s2', t:'কিয়াম ও কিরাআত', sub:'সূরা ফাতিহা ও কিরাআত', mins:5,
+  paras:['ছানার পর আ‘ঊযুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা ফাতিহা পড়তে হয়। ফাতিহা ছাড়া ছালাত হয় না — ইমাম, মুক্তাদী ও একাকী সবার জন্যই এটি আবশ্যক।',
+         'ফাতিহার শেষে “আমীন” বলতে হয়, তারপর অন্য একটি সূরা বা কুরআনের কিছু আয়াত পড়া হয়। কিরাআত হবে ধীরে, থেমে থেমে, অর্থের দিকে খেয়াল রেখে।'],
+  dua:{label:'সূরা আল-ফাতিহা', ar:'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+   tr:'আলহামদু লিল্লাহি রাব্বিল ‘আলামীন। আর-রাহমানির রাহীম। মালিকি ইয়াওমিদ্দীন। ইয়্যাকা না‘বুদু ওয়া ইয়্যাকা নাস্তা‘ঈন।',
+   mn:'সকল প্রশংসা আল্লাহর, যিনি সৃষ্টিজগতের প্রতিপালক। তিনি পরম করুণাময়, অতি দয়ালু, বিচার দিনের মালিক। আমরা আপনারই ইবাদত করি এবং আপনারই কাছে সাহায্য চাই।',ref:{b:'আল-কুরআন',n:'1:1-7',quran:true,d:'সূরা আল-ফাতিহা — কুরআনের প্রথম সূরা, প্রতিটি রাক‘আতে পাঠ আবশ্যক।'}},
+  refs:[{b:'সহীহ বুখারী',c:'কিতাবুল আযান',n:'756',d:'“যে ব্যক্তি সূরা ফাতিহা পড়ে না, তার ছালাত হয় না।”'},{b:'সহীহ মুসলিম',c:'কিতাবুছ ছালাত',n:'394',d:'“যে ছালাতে সূরা ফাতিহা পড়া হয় না, সে ছালাত অপূর্ণ।”'},{b:'সহীহ বুখারী',n:'780',d:'ইমাম আমীন বললে তোমরাও আমীন বলো।'}]},
+ {id:'s3', t:'রুকু', sub:'ঝুঁকে তাসবীহ পড়া', mins:3,
+  paras:['কিরাআত শেষে “আল্লাহু আকবার” বলে রুকুতে যেতে হয়। দুই হাত দিয়ে হাঁটু ধরতে হয়, পিঠ সোজা ও সমান রাখতে হয়, মাথা পিঠের সমতলে থাকবে — উঁচুও নয়, নিচুও নয়।',
+         'রুকুতে স্থির হয়ে তাসবীহ পড়তে হয়। তাড়াহুড়া করে রুকু থেকে উঠে যাওয়া ছালাতের খুশূ‘ নষ্ট করে; প্রতিটি অঙ্গ যেন তার জায়গায় স্থির হয়।'],
+  dua:{label:'রুকুর তাসবীহ', ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ',
+   tr:'সুবহানা রাব্বিয়াল ‘আযীম।',
+   mn:'আমার মহান প্রতিপালক পবিত্র ও মহিমান্বিত।',ref:{b:'সহীহ মুসলিম',c:'কিতাবু ছালাতিল মুসাফিরীন',n:'772',d:'হুযায়ফা (রাঃ) বর্ণিত রাতের ছালাতে রাসূলুল্লাহ (ছাঃ) রুকুতে এই তাসবীহ পড়তেন।'}},
+  refs:[{b:'সহীহ মুসলিম',n:'772',d:'রুকুতে “সুবহানা রাব্বিয়াল ‘আযীম” পাঠের দলীল।'},{b:'সহীহ বুখারী',n:'757',d:'রুকুতে স্থিরতা অর্জনের নির্দেশ — “তারপর রুকু করো, যাতে রুকুতে স্থির হও।”'},{b:'সহীহ মুসলিম',n:'397'}]},
+ {id:'s4', t:'সিজদা', sub:'সাত অঙ্গে সিজদা', mins:4,
+  paras:['রুকু থেকে “সামি‘আল্লাহু লিমান হামিদাহ” বলে সোজা হয়ে দাঁড়িয়ে, তারপর “আল্লাহু আকবার” বলে সিজদায় যেতে হয়। সিজদা হয় সাত অঙ্গের উপর — কপাল ও নাক, দুই হাত, দুই হাঁটু ও দুই পায়ের আঙুল।',
+         'সিজদা বান্দার আল্লাহর সবচেয়ে নিকটবর্তী অবস্থা। তাই এ অবস্থায় বেশি বেশি দুআ করা উচিত। দুই সিজদার মাঝে বসে ক্ষমা প্রার্থনা করতে হয়।'],
+  dua:{label:'সিজদার তাসবীহ', ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى',
+   tr:'সুবহানা রাব্বিয়াল আ‘লা।',
+   mn:'আমার সুউচ্চ প্রতিপালক পবিত্র ও মহিমান্বিত।',ref:{b:'সহীহ মুসলিম',n:'772',d:'হুযায়ফা (রাঃ) বর্ণিত হাদীসে সিজদায় এই তাসবীহ পাঠের উল্লেখ আছে।'}},
+  refs:[{b:'সহীহ বুখারী',c:'কিতাবুল আযান',n:'812',d:'“আমাকে সাতটি অঙ্গের উপর সিজদা করতে আদেশ করা হয়েছে — কপাল (নাকসহ), দুই হাত, দুই হাঁটু ও দুই পায়ের আঙুল।”'},{b:'সহীহ মুসলিম',c:'কিতাবুছ ছালাত',n:'490'},{b:'সহীহ মুসলিম',n:'482',d:'“বান্দা সিজদার অবস্থায় তার প্রতিপালকের সবচেয়ে নিকটবর্তী থাকে, কাজেই তখন বেশি বেশি দুআ করো।”'}]},
+ {id:'s5', t:'তাশাহহুদ', sub:'আত্তাহিয়্যাতু ও দরূদ', mins:4,
+  paras:['দুই রাক‘আতের পর বসে তাশাহহুদ পড়তে হয়। বাম পা বিছিয়ে তার উপর বসতে হয়, ডান পা খাড়া রাখতে হয়। ডান হাতের তর্জনী দিয়ে ইশারা করতে হয় এবং দৃষ্টি থাকবে ইশারার দিকে।',
+         'শেষ বৈঠকে তাশাহহুদের পর দরূদে ইব্রাহীমী ও মাসনূন দুআ পড়তে হয়। এ সময় দুনিয়া ও আখিরাতের কল্যাণের জন্য দুআ করা যায়।'],
+  dua:{label:'তাশাহহুদ', ar:'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
+   tr:'আত্তাহিয়্যাতু লিল্লাহি ওয়াছ-ছালাওয়াতু ওয়াত-ত্বাইয়্যিবাত। আসসালামু ‘আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ।',
+   mn:'সকল অভিবাদন, ছালাত ও পবিত্র বস্তু আল্লাহর জন্য। হে নবী! আপনার প্রতি শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক।',ref:{b:'সহীহ বুখারী',c:'কিতাবুল আযান',n:'831',d:'ইবনু মাস‘ঊদ (রাঃ) বর্ণিত তাশাহহুদের পূর্ণ পাঠ।'}},
+  refs:[{b:'সহীহ বুখারী',n:'831',d:'ইবনু মাস‘ঊদ (রাঃ) থেকে তাশাহহুদের বাক্যসমূহ।'},{b:'সহীহ মুসলিম',c:'কিতাবুছ ছালাত',n:'402'}]},
+ {id:'s6', t:'সালাম', sub:'ছালাতের সমাপ্তি', mins:2,
+  paras:['ছালাত শেষ হয় সালাম ফিরিয়ে। প্রথমে ডান দিকে মুখ ফিরিয়ে “আসসালামু ‘আলাইকুম ওয়া রাহমাতুল্লাহ” বলতে হয়, তারপর বাম দিকে একইভাবে।',
+         'সালামের পর মাসনূন যিকির-আযকার পড়া সুন্নাত — আয়াতুল কুরসী, তাসবীহ, তাহমীদ ও তাকবীর। ফরয ছালাতের পরের এই যিকিরগুলো ছালাতের পূর্ণতা আনে।'],
+  dua:{label:'সালাম', ar:'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ',
+   tr:'আসসালামু ‘আলাইকুম ওয়া রাহমাতুল্লাহ।',
+   mn:'আপনাদের প্রতি শান্তি ও আল্লাহর রহমত বর্ষিত হোক।',ref:{b:'সহীহ মুসলিম',c:'কিতাবুল মাসাজিদ',n:'582',d:'সা‘দ ইবনু আবী ওয়াক্কাছ (রাঃ) বর্ণিত — রাসূলুল্লাহ (ছাঃ) ডানে ও বামে সালাম ফিরাতেন।'}},
+  refs:[{b:'সহীহ মুসলিম',n:'582',d:'ডান ও বাম দিকে সালাম ফিরানোর দলীল।'},{b:'জামে‘ তিরমিযী',n:'295'},{b:'সহীহ মুসলিম',n:'595',d:'ছালাতের পর তাসবীহ, তাহমীদ ও তাকবীর পাঠের ফযীলত।'}]}
+];
+
+var GROUPS = [
+ {name:'ভূমিকা', desc:'বইয়ের পরিচিতি ও প্রেক্ষাপট', chapters:[
+   ['ভূমিকা',6,'ছালাত ইসলামের দ্বিতীয় স্তম্ভ। এই বইয়ে কুরআন ও সহীহ হাদীছের আলোকে রাসূলুল্লাহ (ছাঃ)-এর ছালাতের পদ্ধতি ধারাবাহিকভাবে তুলে ধরা হয়েছে, যাতে প্রত্যেকে নিজের ছালাত যাচাই করে শুদ্ধ করতে পারে।'],
+   ['অনুধাবন করুন',8,'ছালাত কবুলের শর্ত ইখলাছ ও রাসূল (ছাঃ)-এর অনুসরণ। মনগড়া পদ্ধতি নয়, প্রমাণিত সুন্নাত অনুযায়ী ছালাত আদায়ই এই বইয়ের মূল আহ্বান।']
+ ]},
+ {name:'ছালাতের সংক্ষিপ্ত নিয়ম', desc:'এক নজরে পুরো ছালাত', chapters:[
+   ['ছালাতের সংক্ষিপ্ত নিয়ম',10,'তাকবীর থেকে সালাম পর্যন্ত পুরো ছালাতের সংক্ষিপ্ত বিবরণ — যারা দ্রুত পুরো পদ্ধতিটি ঝালিয়ে নিতে চান, তাদের জন্য।'],
+   ['এক রাক‘আতের ধারাবাহিকতা',5,'দাঁড়ানো, কিরাআত, রুকু, সিজদা ও বৈঠক — প্রতিটি রুকনের ক্রম ও স্থিরতা সম্পর্কে সংক্ষিপ্ত নির্দেশনা।']
+ ]},
+ {name:'প্রয়োজনীয় সূরা', desc:'ছালাতে পঠিত সূরাসমূহ', chapters:[
+   ['সূরা আল-ফাতিহা',4,'সূরা ফাতিহা ছালাতের প্রাণ। এর প্রতিটি আয়াতের অর্থ ও তাৎপর্য জানলে ছালাতে মনোযোগ ও খুশূ‘ বহুগুণ বেড়ে যায়।'],
+   ['ছোট সূরাসমূহ',12,'ফাতিহার পর পঠিত ছোট সূরাগুলো — সূরা ইখলাছ, ফালাক, নাস, কাউছারসহ বহুল পঠিত সূরার পাঠ ও অর্থ।'],
+   ['আয়াতুল কুরসী',3,'ফরয ছালাতের পর আয়াতুল কুরসী পাঠের ফযীলত ও এর অর্থ।']
+ ]},
+ {name:'ছালাত বিষয়ে জ্ঞাতব্য', desc:'ফরয, ওয়াজিব ও সুন্নাত', chapters:[
+   ['ছালাতের ফরয ও ওয়াজিব',9,'কোন কাজ ছুটে গেলে ছালাত বাতিল হয় আর কোনটি ছুটলে সাহু সিজদা লাগে — ফরয, ওয়াজিব ও সুন্নাতের পার্থক্য।'],
+   ['ছালাতের ওয়াক্ত',7,'পাঁচ ওয়াক্ত ছালাতের শুরু ও শেষ সময়, মুস্তাহাব সময় এবং নিষিদ্ধ সময়ের বিবরণ।'],
+   ['জামা‘আতে ছালাত',8,'জামা‘আতের ফযীলত, ইমামের অনুসরণের নিয়ম এবং মুক্তাদীর করণীয়।']
+ ]},
+ {name:'ত্বাহারৎ বা পবিত্রতা', desc:'অযু, গোসল ও তায়াম্মুম', chapters:[
+   ['অযুর নিয়ম',7,'অযু ছালাতের চাবিকাঠি। বিসমিল্লাহ বলে শুরু করে ধারাবাহিকভাবে মুখ, হাত, মাথা মাসাহ ও পা ধোয়ার সুন্নাত পদ্ধতি।'],
+   ['অযু ভঙ্গের কারণ',5,'কী কী কারণে অযু ভেঙে যায় এবং কোন ক্ষেত্রে নতুন অযু আবশ্যক।'],
+   ['গোসল ও তায়াম্মুম',8,'ফরয গোসলের পদ্ধতি এবং পানি না পেলে বা ব্যবহারে অক্ষম হলে তায়াম্মুমের নিয়ম।']
+ ]},
+ {name:'আযান', desc:'আযান ও ইক্বামত', chapters:[
+   ['আযানের বাক্যসমূহ',4,'আযানের প্রতিটি বাক্য, মুয়াযযিনের জবাব দেওয়ার নিয়ম এবং আযানের পরের দুআ।'],
+   ['ইক্বামত',3,'ইক্বামতের বাক্য ও ছালাত শুরুর প্রস্তুতি।']
+ ]},
+ {name:'ছালাতের বিবরণ', desc:'রুকন ধরে বিস্তারিত', chapters:[
+   ['নিয়ত ও তাকবীরে তাহরীমা',5,'নিয়তের স্থান অন্তর। তাকবীরের সময় হাত তোলা, হাত বাঁধা ও দৃষ্টির অবস্থান সম্পর্কে বিস্তারিত আলোচনা।'],
+   ['কিরাআত ও আমীন',7,'ফাতিহা পাঠ, আমীন বলা এবং জেহরী ও সিররী কিরাআতের বিধান।'],
+   ['রুকু ও সিজদা',8,'রুকু-সিজদার সঠিক ভঙ্গি, তাসবীহ ও প্রতিটি রুকনে স্থিরতা অর্জনের গুরুত্ব।'],
+   ['বৈঠক ও তাশাহহুদ',6,'প্রথম ও শেষ বৈঠকের বসার ভঙ্গি, তাশাহহুদ, দরূদ ও সালামের বিবরণ।'],
+   ['সাহু সিজদা',6,'ভুলবশত কোনো ওয়াজিব ছুটে গেলে বা রাক‘আতে সন্দেহ হলে সাহু সিজদার নিয়ম।']
+ ]},
+ {name:'দুআ ও যিকির', desc:'ছালাতের ভিতরে ও পরে', chapters:[
+   ['ছালাতের ভিতরের দুআ',9,'ছানা, রুকু-সিজদার তাসবীহ, দুই সিজদার মাঝের দুআ ও শেষ বৈঠকের মাসনূন দুআসমূহ।'],
+   ['ছালাতের পরের যিকির',6,'সালামের পর আয়াতুল কুরসী, সুবহানাল্লাহ, আলহামদুলিল্লাহ ও আল্লাহু আকবার পাঠের ফযীলত।'],
+   ['কুনূতে নাযিলা ও বিতর',7,'বিতর ছালাতের কুনূত এবং বিপদাপদে কুনূতে নাযিলার বিধান।']
+ ]},
+ {name:'বিশেষ ছালাত', desc:'জুমু‘আ, ঈদ ও অন্যান্য', chapters:[
+   ['জুমু‘আর ছালাত',8,'জুমু‘আর ফযীলত, খুৎবা শোনার আদব ও দুই রাক‘আত ফরযের বিবরণ।'],
+   ['ঈদের ছালাত',6,'ঈদুল ফিতর ও ঈদুল আযহার ছালাতের তাকবীর ও পদ্ধতি।'],
+   ['তারাবীহ ও তাহাজ্জুদ',8,'রামাযানের রাতের ছালাত ও শেষ রাতে তাহাজ্জুদের ফযীলত ও পদ্ধতি।'],
+   ['সফরে ছালাত (কছর)',6,'মুসাফিরের জন্য ছালাত সংক্ষেপ (কছর) ও জমা করার বিধান।']
+ ]},
+ {name:'জানাযা', desc:'জানাযার ছালাত ও দাফন', chapters:[
+   ['জানাযার ছালাত',7,'জানাযার ছালাতের তাকবীর, সূরা ফাতিহা, দরূদ ও মৃতের জন্য দুআর ধারাবাহিক বিবরণ।'],
+   ['মৃতের জন্য দুআ',4,'জানাযায় পঠিত মাসনূন দুআসমূহ অর্থসহ।']
+ ]}
+];
+
+/* quick access maps to a chapter title or step */
+var QUICK = [
+ {t:'অযুর নিয়ম', s:'ধাপে ধাপে', icon:'drop', target:{type:'chapter', title:'অযুর নিয়ম'}},
+ {t:'আযানের দুআ', s:'আযান অধ্যায়', icon:'bell', target:{type:'chapter', title:'আযানের বাক্যসমূহ'}},
+ {t:'তাশাহহুদ', s:'আত্তাহিয়্যাতু', icon:'hands', target:{type:'step', id:'s5'}},
+ {t:'জানাযার ছালাত', s:'তাকবীর ও দুআ', icon:'moon', target:{type:'chapter', title:'জানাযার ছালাত'}}
+];
+
+
+/* ---------- state ---------- */
+var state = {
+  view:'home', theme:'light', fontSize:18,
+  layers:{ar:true,tr:true,mn:true},
+  bookmarks:new Set(), doneChapters:new Set(), doneSteps:new Set(['s1','s2']),
+  lastRead:null, lastProgress:62, current:null
+};
+
+
+/* exact hadith references per chapter; pending = number to be taken from the book's footnotes, never invented */
+var CHAPTER_REFS = {
+ 'ভূমিকা':[{b:'সহীহ বুখারী',c:'কিতাবুল ঈমান',n:'8',d:'ইসলাম পাঁচটি ভিত্তির উপর প্রতিষ্ঠিত — তার দ্বিতীয়টি ছালাত প্রতিষ্ঠা করা।'},{b:'সহীহ মুসলিম',n:'16'}],
+ 'অনুধাবন করুন':[{b:'সহীহ বুখারী',n:'631',d:'“তোমরা আমাকে যেভাবে ছালাত আদায় করতে দেখেছ, সেভাবে ছালাত আদায় করো।”'},{b:'সহীহ বুখারী',n:'1',d:'“সকল কাজ নিয়তের উপর নির্ভরশীল।”'}],
+ 'ছালাতের সংক্ষিপ্ত নিয়ম':[{b:'সহীহ বুখারী',n:'631'},{b:'সহীহ বুখারী',n:'757',d:'তাকবীর থেকে সিজদা পর্যন্ত প্রতিটি রুকনে স্থিরতার নির্দেশ।'},{b:'সহীহ মুসলিম',n:'397'}],
+ 'এক রাক‘আতের ধারাবাহিকতা':[{b:'সহীহ বুখারী',n:'757'},{b:'সহীহ মুসলিম',n:'397'}],
+ 'সূরা আল-ফাতিহা':[{b:'সহীহ বুখারী',n:'756',d:'“যে ব্যক্তি সূরা ফাতিহা পড়ে না, তার ছালাত হয় না।”'},{b:'সহীহ মুসলিম',n:'394'}],
+ 'ছোট সূরাসমূহ':[{b:'সহীহ বুখারী',n:'5013',d:'সূরা ইখলাছ কুরআনের এক-তৃতীয়াংশের সমান।'},{b:'সহীহ মুসলিম',n:'811'}],
+ 'আয়াতুল কুরসী':[{b:'সহীহ মুসলিম',n:'810',d:'কুরআনের সর্বশ্রেষ্ঠ আয়াত আয়াতুল কুরসী।'},{b:'সহীহ বুখারী',n:'2311'}],
+ 'ছালাতের ফরয ও ওয়াজিব':[{b:'সহীহ বুখারী',n:'757'},{b:'সহীহ মুসলিম',n:'397'}],
+ 'ছালাতের ওয়াক্ত':[{b:'সহীহ বুখারী',n:'528',d:'পাঁচ ওয়াক্ত ছালাত গুনাহের কাফফারা।'},{b:'সহীহ মুসলিম',n:'667'},{b:'সুনানে আবু দাউদ',n:'393',d:'জিবরীল (আঃ)-এর ইমামতিতে ছালাতের ওয়াক্ত নির্ধারণ।'}],
+ 'জামা‘আতে ছালাত':[{b:'সহীহ বুখারী',n:'645',d:'জামা‘আতের ছালাত একাকী ছালাতের চেয়ে সাতাশ গুণ বেশি মর্যাদাপূর্ণ।'},{b:'সহীহ মুসলিম',n:'650'}],
+ 'অযুর নিয়ম':[{b:'সহীহ বুখারী',c:'কিতাবুল অযু',n:'159',d:'উছমান (রাঃ)-এর অযু করে দেখানো — রাসূলুল্লাহ (ছাঃ)-এর অযুর পদ্ধতি।'},{b:'সহীহ মুসলিম',c:'কিতাবুত ত্বাহারাহ',n:'226'},{b:'সহীহ মুসলিম',c:'কিতাবুত ত্বাহারাহ',n:'234',d:'অযুর পর কালিমায়ে শাহাদাত পড়লে জান্নাতের আটটি দরজা খুলে দেওয়া হয়।'}],
+ 'অযু ভঙ্গের কারণ':[{b:'সহীহ বুখারী',n:'135',d:'“হাদাছ হলে অযু না করা পর্যন্ত আল্লাহ ছালাত কবুল করেন না।”'},{b:'সহীহ মুসলিম',n:'225'}],
+ 'গোসল ও তায়াম্মুম':[{b:'সহীহ বুখারী',n:'248',d:'আয়েশা (রাঃ) বর্ণিত ফরয গোসলের পদ্ধতি।'},{b:'সহীহ বুখারী',n:'337',d:'আম্মার (রাঃ) বর্ণিত তায়াম্মুমের পদ্ধতি।'},{b:'সহীহ মুসলিম',n:'368'}],
+ 'আযানের বাক্যসমূহ':[{b:'সুনানে আবু দাউদ',n:'499',d:'আবদুল্লাহ ইবনু যায়েদ (রাঃ)-এর স্বপ্নে আযানের বাক্য শিক্ষা।'},{b:'সহীহ বুখারী',n:'614',d:'আযানের পরের দুআ — “আল্লাহুম্মা রাব্বা হাযিহিদ দা‘ওয়াতিত তাম্মাহ…”'}],
+ 'ইক্বামত':[{b:'সহীহ বুখারী',n:'605',d:'বিলাল (রাঃ)-কে আযান জোড়া ও ইক্বামত একক বাক্যে বলতে আদেশ করা হয়।'},{b:'সহীহ মুসলিম',n:'378'}],
+ 'নিয়ত ও তাকবীরে তাহরীমা':[{b:'সহীহ বুখারী',n:'631'},{b:'সহীহ বুখারী',n:'735',d:'তাকবীরের সময় দুই হাত কাঁধ পর্যন্ত তোলা।'},{b:'সহীহ মুসলিম',n:'390'}],
+ 'কিরাআত ও আমীন':[{b:'সহীহ বুখারী',n:'756'},{b:'সহীহ মুসলিম',n:'394'},{b:'সহীহ বুখারী',n:'780',d:'আমীন বলার দলীল।'},{b:'সহীহ মুসলিম',n:'410'}],
+ 'রুকু ও সিজদা':[{b:'সহীহ বুখারী',n:'812',d:'সাত অঙ্গে সিজদার আদেশ।'},{b:'সহীহ মুসলিম',n:'490'},{b:'সহীহ মুসলিম',n:'772'}],
+ 'বৈঠক ও তাশাহহুদ':[{b:'সহীহ বুখারী',n:'831'},{b:'সহীহ মুসলিম',n:'402'}],
+ 'সাহু সিজদা':[{b:'সহীহ বুখারী',n:'401',d:'রাক‘আত সংখ্যায় সন্দেহ হলে সঠিক ধারণা অনুযায়ী পূর্ণ করে সাহু সিজদা।'},{b:'সহীহ মুসলিম',n:'572'}],
+ 'ছালাতের ভিতরের দুআ':[{b:'সহীহ মুসলিম',n:'482',d:'সিজদায় বেশি বেশি দুআ করার নির্দেশ।'},{b:'সহীহ বুখারী',n:'834',d:'আবু বকর (রাঃ)-কে শেখানো ছালাতের ভিতরের দুআ।'}],
+ 'ছালাতের পরের যিকির':[{b:'সহীহ মুসলিম',n:'595',d:'প্রতিটি ফরয ছালাতের পর ৩৩ বার করে তাসবীহ, তাহমীদ ও তাকবীর।'}],
+ 'কুনূতে নাযিলা ও বিতর':[{b:'সুনানে আবু দাউদ',n:'1425',d:'হাসান (রাঃ)-কে শেখানো বিতরের কুনূতের দুআ।'},{b:'সহীহ বুখারী',n:'990',d:'রাতের ছালাত দুই রাক‘আত করে, শেষে এক রাক‘আত বিতর।'}],
+ 'জুমু‘আর ছালাত':[{b:'সহীহ বুখারী',n:'934',d:'জুমু‘আর দিন খুৎবা চলাকালে চুপ করে শোনার নির্দেশ।'},{b:'সহীহ মুসলিম',n:'851'},{b:'সহীহ বুখারী',n:'877',d:'জুমু‘আর দিন গোসলের নির্দেশ।'}],
+ 'ঈদের ছালাত':[{b:'সহীহ মুসলিম',c:'কিতাবু ছালাতিল ঈদাইন',n:'885',d:'জাবির (রাঃ) বর্ণিত — ঈদের ছালাত খুৎবার আগে, আযান ও ইক্বামত ছাড়া।'},{b:'সহীহ বুখারী',n:'960'},{b:'সুনানে আবু দাউদ',n:'1149',d:'আয়েশা (রাঃ) বর্ণিত — ঈদুল ফিতর ও ঈদুল আযহায় প্রথম রাক‘আতে সাত তাকবীর, দ্বিতীয় রাক‘আতে পাঁচ তাকবীর।'}],
+ 'তারাবীহ ও তাহাজ্জুদ':[{b:'সহীহ বুখারী',n:'37',d:'ঈমান ও সওয়াবের আশায় রামাযানের রাতে ছালাত আদায়ে পূর্বের গুনাহ মাফ।'},{b:'সহীহ মুসলিম',n:'759'},{b:'সহীহ বুখারী',n:'1147',d:'আয়েশা (রাঃ) বর্ণিত রাসূলুল্লাহ (ছাঃ)-এর রাতের ছালাত।'}],
+ 'সফরে ছালাত (কছর)':[{b:'সহীহ মুসলিম',n:'685',d:'ছালাত প্রথমে দুই রাক‘আত করে ফরয করা হয়েছিল; সফরে তা বহাল থাকে।'}],
+ 'জানাযার ছালাত':[{b:'সহীহ মুসলিম',n:'963',d:'আওফ ইবনু মালিক (রাঃ) বর্ণিত জানাযায় মৃতের জন্য দুআ।'},{b:'সহীহ বুখারী',n:'1325',d:'জানাযায় অংশগ্রহণে এক ক্বীরাত সওয়াব।'},{b:'সহীহ মুসলিম',n:'945'}],
+ 'মৃতের জন্য দুআ':[{b:'সহীহ মুসলিম',n:'963',d:'“আল্লাহুম্মাগফির লাহু ওয়ারহামহু…” — জানাযার মাসনূন দুআ।'}]
+};
+
+/* flatten chapters */
+var CHAPTERS = [], byTitle = {};
+GROUPS.forEach(function(g, gi){
+  g.chapters.forEach(function(c){
+    var ch = {id:'c'+CHAPTERS.length, t:c[0], mins:c[1], group:g.name, gIndex:gi, num:CHAPTERS.length+1,
+      paras:[c[2], 'এই অধ্যায়ে বিষয়টি কুরআনের আয়াত ও সহীহ হাদীছের দলীলসহ আলোচনা করা হয়েছে। প্রতিটি বিধানের পেছনের প্রমাণ হাদীস নম্বরসহ উল্লেখ থাকায় পাঠক নিজে যাচাই করে আমল করতে পারবেন।'],
+      refs:CHAPTER_REFS[c[0]] || [{pending:true}]};
+    /* attach a dua to a few key chapters */
+    if(ch.t==='অযুর নিয়ম') ch.dua={label:'অযুর শেষের দুআ',ar:'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',tr:'আশহাদু আল্লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, ওয়া আশহাদু আন্না মুহাম্মাদান ‘আবদুহু ওয়া রাসূলুহ।',mn:'আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই; তিনি এক, তাঁর কোনো শরীক নেই। আর মুহাম্মাদ (ছাঃ) তাঁর বান্দা ও রাসূল।',ref:{b:'সহীহ মুসলিম',c:'কিতাবুত ত্বাহারাহ',n:'234',d:'অযু শেষে এই শাহাদাত পড়লে জান্নাতের আটটি দরজাই খুলে দেওয়া হয়।'}};
+    if(ch.t==='আযানের বাক্যসমূহ') ch.dua={label:'আযানের পরের দুআ',ar:'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ',tr:'আল্লাহুম্মা রাব্বা হাযিহিদ দা‘ওয়াতিত তাম্মাতি ওয়াছ-ছালাতিল ক্বাইমাহ, আতি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাযীলাহ।',mn:'হে আল্লাহ! এই পূর্ণ আহ্বান ও প্রতিষ্ঠিত ছালাতের প্রতিপালক, মুহাম্মাদ (ছাঃ)-কে ওয়াসীলা ও ফযীলত দান করুন।',ref:{b:'সহীহ বুখারী',c:'কিতাবুল আযান',n:'614',d:'আযান শুনে এই দুআ পড়লে কিয়ামতের দিন রাসূলুল্লাহ (ছাঃ)-এর শাফা‘আত লাভ হবে।'}};
+    if(ch.t==='জানাযার ছালাত') ch.dua={label:'মৃতের জন্য দুআ',ar:'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ',tr:'আল্লাহুম্মাগফির লাহু, ওয়ারহামহু, ওয়া ‘আফিহী, ওয়া‘ফু ‘আনহু।',mn:'হে আল্লাহ! তাকে ক্ষমা করুন, তার প্রতি রহম করুন, তাকে নিরাপত্তা দিন ও তাকে মার্জনা করুন।',ref:{b:'সহীহ মুসলিম',c:'কিতাবুল জানাযা',n:'963',d:'আওফ ইবনু মালিক (রাঃ) বর্ণিত জানাযার দুআ।'}};
+    if(ch.t==='সূরা আল-ফাতিহা') ch.dua=STEPS[1].dua;
+    CHAPTERS.push(ch); byTitle[ch.t]=ch;
+  });
+});
+state.lastRead = byTitle['রুকু ও সিজদা'];
+
+/* ---------- helpers ---------- */
+var BN='০১২৩৪৫৬৭৮৯';
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[+d]})}
+function refLabel(r){
+  if(r.pending) return 'হাদীস নম্বর: বইয়ের পাদটীকা থেকে নেওয়া হবে';
+  if(r.quran) return r.b+' '+bn(r.n);
+  return r.b+', হা/'+bn(r.n);
+}
+function $(id){return document.getElementById(id)}
+var toastTimer;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200)}
+
+/* ---------- navigation ---------- */
+var NAV=[['home','হোম','home'],['steps','ধাপ','steps'],['chapters','অধ্যায়','book'],['bookmarks','বুকমার্ক','bookmark']];
+$('bottomNav').innerHTML = NAV.map(function(n){
+  return '<button class="nav-btn" data-view="'+n[0]+'">'+I[n[2]]+'<span>'+n[1]+'</span></button>';
+}).join('');
+function goto(view){
+  state.view=view;
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+view)});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.toggle('active',b.dataset.view===view)});
+  window.scrollTo({top:0});
+  if(view==='bookmarks') renderBookmarks();
+}
+document.querySelectorAll('.nav-btn').forEach(function(b){b.addEventListener('click',function(){goto(b.dataset.view)})});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){goto(b.dataset.goto)})});
+
+/* ---------- journey / steps ---------- */
+function nextStepIndex(){ for(var i=0;i<STEPS.length;i++) if(!state.doneSteps.has(STEPS[i].id)) return i; return -1; }
+function renderJourney(){
+  var done=state.doneSteps.size, pct=Math.round(done/STEPS.length*100), nxt=nextStepIndex();
+  $('stepsRow').innerHTML = STEPS.map(function(s,i){
+    var cls = state.doneSteps.has(s.id)?'done':(i===nxt?'current':'');
+    var inner = state.doneSteps.has(s.id)? I.check : bn(i+1);
+    return '<button class="step '+cls+'" data-step="'+s.id+'"><span class="dot">'+inner+'</span><b>'+s.t+'</b><small>'+s.sub+'</small></button>';
+  }).join('');
+  $('journeyPill').textContent = bn(done)+'/'+bn(STEPS.length)+' শেষ';
+  $('journeyPill2').textContent = bn(done)+'/'+bn(STEPS.length)+' শেষ';
+  $('journeyBar').style.width=pct+'%'; $('journeyBar2').style.width=pct+'%';
+  $('journeyCta').textContent = nxt===-1 ? 'সব ধাপ শেষ — আবার প্রথম থেকে পড়ুন' :
+    (done===0 ? 'প্রথম ধাপ থেকে শুরু করুন' : 'চালিয়ে যান: '+STEPS[nxt].t);
+  $('stepsList').innerHTML = '<div class="ch-list">'+STEPS.map(function(s,i){
+    var doneTag = state.doneSteps.has(s.id)?'<span class="done-tag">✓ শেষ হয়েছে</span>':'';
+    return '<button class="ch-row" data-step="'+s.id+'"><span class="n">'+bn(i+1)+'</span>'+
+      '<span class="tt"><b>'+s.t+'</b><small>'+s.sub+'</small></span>'+
+      '<span class="meta">'+doneTag+bn(s.mins)+' মিনিট</span><span class="chev">'+I.chev+'</span></button>';
+  }).join('')+'</div>';
+  document.querySelectorAll('[data-step]').forEach(function(b){
+    b.addEventListener('click',function(){ openReader('step', STEPS.filter(function(s){return s.id===b.dataset.step})[0]); });
+  });
+}
+$('journeyCta').addEventListener('click',function(){
+  var nxt=nextStepIndex(); openReader('step', STEPS[nxt===-1?0:nxt]);
+});
+
+/* ---------- quick ---------- */
+$('quickRow').innerHTML = QUICK.map(function(q,i){
+  return '<button class="qcard" data-quick="'+i+'"><span class="qi">'+I[q.icon]+'</span><b>'+q.t+'</b><small>'+q.s+'</small></button>';
+}).join('');
+document.querySelectorAll('[data-quick]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var tg=QUICK[+b.dataset.quick].target;
+    if(tg.type==='step') openReader('step', STEPS.filter(function(s){return s.id===tg.id})[0]);
+    else openReader('chapter', byTitle[tg.title]);
+  });
+});
+
+/* ---------- continue ---------- */
+function renderContinue(){
+  var ch=state.lastRead;
+  $('continueCard').innerHTML =
+    '<span class="cnum">'+bn(ch.num)+'</span>'+
+    '<span style="flex:1;min-width:200px"><h3>'+ch.t+'</h3><p>'+ch.group+' · '+bn(state.lastProgress)+'% পড়া হয়েছে</p>'+
+    '<span class="cbar" style="display:block"><i style="width:'+state.lastProgress+'%"></i></span></span>'+
+    '<span class="go">চালিয়ে যান</span>';
+}
+$('continueCard').addEventListener('click',function(){openReader('chapter',state.lastRead)});
+
+/* ---------- chapter lists ---------- */
+function chapterRow(ch){
+  var doneTag = state.doneChapters.has(ch.id)?'<span class="done-tag">✓ শেষ</span>':'';
+  var bm = state.bookmarks.has(ch.id)?'<span class="done-tag">বুকমার্ক করা</span>':'';
+  return '<button class="ch-row" data-chapter="'+ch.id+'"><span class="n">'+bn(ch.num)+'</span>'+
+    '<span class="tt"><b>'+ch.t+'</b><small>'+ch.paras[0]+'</small></span>'+
+    '<span class="meta">'+doneTag+bm+bn(ch.mins)+' মিনিট</span><span class="chev">'+I.chev+'</span></button>';
+}
+function groupsHTML(filter, limitGroups){
+  var html='', shown=0;
+  GROUPS.forEach(function(g,gi){
+    if(limitGroups && shown>=limitGroups) return;
+    var chs = CHAPTERS.filter(function(c){return c.gIndex===gi && (!filter || c.t.indexOf(filter)>-1 || c.group.indexOf(filter)>-1)});
+    if(!chs.length) return;
+    shown++;
+    html += '<div class="group"><div class="group-head"><span class="gnum">'+bn(gi+1)+'</span>'+
+      '<div><h3>'+g.name+'</h3><p>'+g.desc+' · '+bn(chs.length)+'টি অধ্যায়</p></div></div>'+
+      '<div class="ch-list">'+chs.map(chapterRow).join('')+'</div></div>';
+  });
+  return html || '<div class="empty" style="margin-top:22px"><span class="big">۞</span>এই নামে কোনো অধ্যায় পাওয়া যায়নি।<br>অন্য শব্দে খুঁজে দেখুন।</div>';
+}
+function bindChapterRows(root){
+  root.querySelectorAll('[data-chapter]').forEach(function(b){
+    b.addEventListener('click',function(){
+      openReader('chapter', CHAPTERS.filter(function(c){return c.id===b.dataset.chapter})[0]);
+    });
+  });
+}
+function renderGroups(){
+  var f=$('chapterSearch').value.trim();
+  $('allGroups').innerHTML=groupsHTML(f,0);
+  bindChapterRows($('allGroups'));
+  $('clearSearch').style.display=f?'block':'none';
+  $('chaptersSub').textContent = f? '“'+f+'” — খোঁজার ফলাফল' : bn(GROUPS.length)+'টি ভাগে মোট '+bn(CHAPTERS.length)+'টি অধ্যায়';
+}
+function renderHomeGroups(){
+  var f=$('homeSearch').value.trim();
+  $('homeGroups').innerHTML=groupsHTML(f, f?0:3) +
+    (f?'':'<button class="journey-cta" id="allChaptersBtn" style="margin-top:22px">সব '+bn(CHAPTERS.length)+'টি অধ্যায় দেখুন — '+bn(GROUPS.length)+'টি ভাগে</button>');
+  bindChapterRows($('homeGroups'));
+  var b=$('allChaptersBtn'); if(b) b.addEventListener('click',function(){goto('chapters')});
+}
+$('chapterSearch').addEventListener('input',renderGroups);
+$('homeSearch').addEventListener('input',renderHomeGroups);
+$('clearSearch').addEventListener('click',function(){$('chapterSearch').value='';renderGroups()});
+
+/* ---------- bookmarks ---------- */
+function renderBookmarks(){
+  var list=CHAPTERS.filter(function(c){return state.bookmarks.has(c.id)});
+  var stepList=STEPS.filter(function(s){return state.bookmarks.has(s.id)});
+  if(!list.length && !stepList.length){
+    $('bookmarkList').innerHTML='<div class="empty"><span class="big">۞</span>এখনো কোনো বুকমার্ক নেই।<br>পড়ার সময় উপরের বুকমার্ক চিহ্নে চাপ দিলে অধ্যায়টি এখানে জমা হবে।</div>';
+    return;
+  }
+  var html='';
+  if(stepList.length) html+='<div class="group"><div class="group-head"><span class="gnum">ধ</span><div><h3>ছালাতের ধাপ</h3></div></div><div class="ch-list">'+
+    stepList.map(function(s){return '<button class="ch-row" data-bstep="'+s.id+'"><span class="n">۞</span><span class="tt"><b>'+s.t+'</b><small>'+s.sub+'</small></span><span class="chev">'+I.chev+'</span></button>'}).join('')+'</div></div>';
+  if(list.length) html+='<div class="group"><div class="group-head"><span class="gnum">অ</span><div><h3>অধ্যায়</h3></div></div><div class="ch-list">'+list.map(chapterRow).join('')+'</div></div>';
+  $('bookmarkList').innerHTML=html;
+  bindChapterRows($('bookmarkList'));
+  $('bookmarkList').querySelectorAll('[data-bstep]').forEach(function(b){
+    b.addEventListener('click',function(){openReader('step',STEPS.filter(function(s){return s.id===b.dataset.bstep})[0])});
+  });
+}
+
+/* ---------- reader ---------- */
+function siblings(type){ return type==='step'? STEPS : CHAPTERS; }
+function openReader(type,item,dir){
+  state.current={type:type,item:item};
+  if(type==='chapter'){ state.lastRead=item; if(!state.doneChapters.has(item.id)) state.lastProgress=Math.max(state.lastProgress===100?15:state.lastProgress,15); renderContinue(); }
+  renderReader(dir);
+  $('reader').classList.add('open');
+  $('reader').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeReader(){
+  $('reader').classList.remove('open');
+  document.body.style.overflow='';
+  renderJourney(); renderGroups(); renderHomeGroups(); renderContinue();
+  if(state.view==='bookmarks') renderBookmarks();
+}
+$('readerBack').innerHTML=I.back;
+$('readerBack').addEventListener('click',closeReader);
+
+function isDone(){var c=state.current;return c.type==='step'?state.doneSteps.has(c.item.id):state.doneChapters.has(c.item.id)}
+function renderReader(dir){
+  var c=state.current, it=c.item, list=siblings(c.type), idx=list.indexOf(it);
+  $('readerTitle').textContent=it.t;
+  $('readerGroup').textContent = c.type==='step' ? 'ছালাতের ধাপ · '+bn(idx+1)+' / '+bn(list.length)
+                                                 : it.group+' · অধ্যায় '+bn(it.num);
+  $('readerBookmark').innerHTML = state.bookmarks.has(it.id)? I.bookmarkFill : I.bookmark;
+  $('readerBookmark').style.color = state.bookmarks.has(it.id)? 'var(--gold)' : '';
+
+  var duaHTML='';
+  if(it.dua){
+    duaHTML='<div class="dua"><div class="dlabel">۞ '+it.dua.label+' ۞</div>'+
+      '<div class="ar arabic '+(state.layers.ar?'':'layer-off')+'" id="layerAr">'+it.dua.ar+'</div>'+
+      '<div class="tr '+(state.layers.tr?'':'layer-off')+'" id="layerTr">'+it.dua.tr+'</div>'+
+      '<div class="mn '+(state.layers.mn?'':'layer-off')+'" id="layerMn"><b>অর্থ:</b> '+it.dua.mn+'</div>'+
+      (it.dua.ref?'<div class="dua-ref"><button class="ref-chip" id="duaRefChip">'+I.ref+'সূত্র:&nbsp;<b>'+refLabel(it.dua.ref)+'</b></button></div>':'')+'</div>';
+  }
+  var refsHTML = it.refs && it.refs.length ?
+    '<div class="refs-head">দলীল — হাদীস নম্বরসহ</div>'+
+    '<p class="refs-sub">চিপে চাপ দিলে পূর্ণ রেফারেন্স খুলবে</p>'+
+    '<div class="refs">'+it.refs.map(function(r,i){
+      return r.pending
+        ? '<button class="ref-chip pending" data-ref-idx="'+i+'">'+I.ref+'হাদীস নম্বর: বইয়ের পাদটীকা থেকে নেওয়া হবে</button>'
+        : '<button class="ref-chip" data-ref-idx="'+i+'">'+I.ref+r.b+',&nbsp;<b>হা/'+bn(r.n)+'</b></button>';
+    }).join('')+'</div>' : '';
+
+  var toolsHTML =
+    '<div class="reader-tools">'+
+      (it.dua? '<div class="tool-group layer-toggles" role="group" aria-label="দুআর স্তর">'+
+        '<button class="lt '+(state.layers.ar?'on':'')+'" data-layer="ar" aria-pressed="'+state.layers.ar+'">আরবি</button>'+
+        '<button class="lt '+(state.layers.tr?'on':'')+'" data-layer="tr" aria-pressed="'+state.layers.tr+'">উচ্চারণ</button>'+
+        '<button class="lt '+(state.layers.mn?'on':'')+'" data-layer="mn" aria-pressed="'+state.layers.mn+'">অর্থ</button></div>':'')+
+      '<div class="tool-group font-ctl" role="group" aria-label="লেখার আকার">'+
+        '<button id="fontMinus" aria-label="লেখা ছোট করুন">অ−</button><span class="fv" id="fontVal">'+bn(state.fontSize)+'</span>'+
+        '<button id="fontPlus" aria-label="লেখা বড় করুন">অ+</button></div>'+
+      '<div class="tool-group seg" id="themeSeg" role="group" aria-label="পড়ার থিম">'+
+        '<button data-theme-val="light" class="'+(state.theme==='light'?'on':'')+'">কাগজ</button>'+
+        '<button data-theme-val="sepia" class="'+(state.theme==='sepia'?'on':'')+'">সেপিয়া</button>'+
+        '<button data-theme-val="dark" class="'+(state.theme==='dark'?'on':'')+'">রাত</button></div>'+
+    '</div>';
+
+  var prev=list[idx-1], next=list[idx+1];
+  $('readerBody').innerHTML =
+    '<div class="kicker">'+(c.type==='step'?'ছালাতের ধাপ '+bn(idx+1):it.group)+'</div>'+
+    '<h2>'+it.t+'</h2>'+
+    '<div class="rmeta">পড়তে লাগবে প্রায় '+bn(it.mins)+' মিনিট</div>'+
+    '<div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>'+
+    toolsHTML +
+    '<div class="prose">'+it.paras.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div>'+
+    duaHTML + refsHTML +
+    '<button class="done-btn '+(isDone()?'is-done':'')+'" id="doneBtn">'+(isDone()?'✓ শেষ হয়েছে — আবার পড়তে চাইলে চাপুন':'পড়া শেষ করেছি')+'</button>'+
+    '<div class="prevnext">'+
+      '<button class="pn" id="prevBtn" '+(prev?'':'disabled')+'><small>‹ আগেরটি</small><b>'+(prev?prev.t:'—')+'</b></button>'+
+      '<button class="pn next" id="nextBtn" '+(next?'':'disabled')+'><small>পরেরটি ›</small><b>'+(next?next.t:'—')+'</b></button>'+
+    '</div>'+
+    '<div class="swipe-hint">বামে swipe করলে পরের পেজ · ডানে swipe করলে আগের পেজ</div>';
+
+  /* slide in from the swipe / button direction */
+  var rb=$('readerBody');
+  rb.classList.remove('slide-next','slide-prev');
+  if(dir){ void rb.offsetWidth; rb.classList.add(dir>0?'slide-next':'slide-prev'); }
+
+  /* bind */
+  $('readerBody').querySelectorAll('[data-layer]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.layer; state.layers[k]=!state.layers[k]; b.classList.toggle('on',state.layers[k]); b.setAttribute('aria-pressed',state.layers[k]);
+      var el=$('layer'+k.charAt(0).toUpperCase()+k.slice(1)); if(el) el.classList.toggle('layer-off',!state.layers[k]);
+    });
+  });
+  $('readerBody').querySelectorAll('[data-ref-idx]').forEach(function(b){
+    b.addEventListener('click',function(){ openRefSheet(it.refs[+b.dataset.refIdx], it.t); });
+  });
+  var drc=$('duaRefChip');
+  if(drc) drc.addEventListener('click',function(){ openRefSheet(it.dua.ref, it.dua.label); });
+  $('fontMinus').addEventListener('click',function(){setFont(state.fontSize-2)});
+  $('fontPlus').addEventListener('click',function(){setFont(state.fontSize+2)});
+  $('themeSeg').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){setTheme(b.dataset.themeVal);renderReader();});
+  });
+  $('doneBtn').addEventListener('click',function(){
+    var set = c.type==='step'? state.doneSteps : state.doneChapters;
+    if(set.has(it.id)){ set.delete(it.id); toast('আবার পড়ার তালিকায় রাখা হলো'); }
+    else { set.add(it.id); if(c.type==='chapter') state.lastProgress=100; toast('আলহামদুলিল্লাহ, শেষ হয়েছে'); }
+    renderReader(); renderJourney(); renderContinue();
+  });
+  if(prev) $('prevBtn').addEventListener('click',function(){openReader(c.type,prev,-1)});
+  if(next) $('nextBtn').addEventListener('click',function(){openReader(c.type,next,1)});
+}
+$('readerBookmark').addEventListener('click',function(){
+  var it=state.current.item;
+  if(state.bookmarks.has(it.id)){state.bookmarks.delete(it.id);toast('বুকমার্ক সরানো হলো');}
+  else{state.bookmarks.add(it.id);toast('বুকমার্কে রাখা হলো');}
+  renderReader();
+});
+/* swipe left = next page, swipe right = previous page.
+   Only a clearly horizontal gesture counts, so vertical scrolling is untouched. */
+function goSibling(dir){
+  if(!$('reader').classList.contains('open') || $('sheetWrap').classList.contains('open')) return;
+  var c=state.current; if(!c) return;
+  var list=siblings(c.type), target=list[list.indexOf(c.item)+dir];
+  if(!target){ toast(dir>0?'এটাই শেষ পেজ':'এটাই প্রথম পেজ'); return; }
+  openReader(c.type,target,dir);
+}
+var swipeStart=null;
+$('reader').addEventListener('touchstart',function(e){
+  if(e.touches.length!==1 || e.target.closest('button,input,a,.reader-tools')){ swipeStart=null; return; }
+  var t=e.touches[0];
+  swipeStart={x:t.clientX,y:t.clientY,time:Date.now()};
+},{passive:true});
+$('reader').addEventListener('touchend',function(e){
+  if(!swipeStart) return;
+  var t=e.changedTouches[0], dx=t.clientX-swipeStart.x, dy=t.clientY-swipeStart.y, dt=Date.now()-swipeStart.time;
+  swipeStart=null;
+  if(dt>700) return;                                  /* slow drag = reading / selecting, not a page swipe */
+  if(Math.abs(dx)<64) return;                         /* threshold: small movements never change the page */
+  if(Math.abs(dx)<Math.abs(dy)*1.6) return;           /* mostly vertical = scroll, leave it alone */
+  goSibling(dx<0?1:-1);
+},{passive:true});
+$('reader').addEventListener('touchcancel',function(){ swipeStart=null; },{passive:true});
+function setFont(v){
+  state.fontSize=Math.min(24,Math.max(16,v));
+  document.documentElement.style.setProperty('--reader-size',state.fontSize+'px');
+  var fv=$('fontVal'); if(fv) fv.textContent=bn(state.fontSize);
+}
+function setTheme(t){ state.theme=t; document.documentElement.setAttribute('data-theme',t); }
+
+/* ---------- sheets ---------- */
+function openSheet(html){ $('sheetIn').innerHTML='<div class="grab"></div>'+html; $('sheetWrap').classList.add('open'); }
+function closeSheet(){ $('sheetWrap').classList.remove('open'); }
+$('sheetBg').addEventListener('click',closeSheet);
+function openRefSheet(r, topic){
+  var note='<p class="ref-note">হাদীস নম্বর সাধারণ (আন্তর্জাতিক) সংস্করণ অনুযায়ী দেওয়া। চূড়ান্ত সংস্করণে বইয়ের পাদটীকায় যেভাবে আছে, হুবহু সেভাবেই থাকবে — যাতে মূল গ্রন্থে নিজে যাচাই করা যায়।</p>';
+  if(r.pending){
+    openSheet('<p class="ssub" style="margin-bottom:2px">দলীলের উৎস</p><h3>হাদীস নম্বর</h3>'+
+      '<div class="ref-center"><span class="ref-no">বইয়ের পাদটীকা থেকে নেওয়া হবে</span></div>'+
+      (topic?'<div class="about-row"><span>যে বিষয়ে দলীল</span><b>'+topic+'</b></div>':'')+
+      '<p class="body" style="margin-top:14px">এই নমুনা অধ্যায়ের হাদীস নম্বর এখনো বসানো হয়নি। অনুমান করে নম্বর দেওয়া হবে না — পুরো বই বসানোর সময় পাদটীকা থেকে হুবহু নম্বরটাই এখানে আসবে।</p>'+
+      '<button class="close-btn" id="sheetClose">বন্ধ করুন</button>');
+  } else {
+    openSheet('<p class="ssub" style="margin-bottom:2px">দলীলের উৎস</p><h3>'+r.b+'</h3>'+
+      '<div class="ref-center"><span class="ref-no">'+(r.quran?bn(r.n):'হা/'+bn(r.n))+'</span></div>'+
+      (r.c?'<div class="about-row"><span>অধ্যায়</span><b>'+r.c+'</b></div>':'')+
+      '<div class="about-row"><span>পূর্ণ রেফারেন্স</span><b>'+refLabel(r)+(r.c?' · '+r.c:'')+'</b></div>'+
+      (topic?'<div class="about-row"><span>যে বিষয়ে দলীল</span><b>'+topic+'</b></div>':'')+
+      (r.d?'<p class="body" style="margin-top:14px">'+r.d+'</p>':'')+
+      note+
+      '<button class="close-btn" id="sheetClose">বন্ধ করুন</button>');
+  }
+  $('sheetClose').addEventListener('click',closeSheet);
+}
+$('themeBtn').innerHTML=I.sun;
+$('themeBtn').addEventListener('click',function(){
+  var order=['light','sepia','dark'];
+  setTheme(order[(order.indexOf(state.theme)+1)%3]);
+  toast(state.theme==='light'?'কাগজ থিম':state.theme==='sepia'?'সেপিয়া থিম':'রাতের থিম');
+});
+$('aboutBtn').innerHTML=I.info;
+$('aboutBtn').addEventListener('click',function(){
+  openSheet('<h3>ছালাতুর রাসূল (ছাঃ)</h3><p class="ssub">সহীহ পদ্ধতিতে ছালাতের বিবরণ</p>'+
+    '<div class="about-row"><span>লেখক</span><b>প্রফেসর ড. মুহাম্মাদ আসাদুল্লাহ আল-গালিব</b></div>'+
+    '<div class="about-row"><span>প্রকাশক</span><b>হাদীছ ফাউণ্ডেশন বাংলাদেশ</b></div>'+
+    '<div class="about-row"><span>অধ্যায়</span><b>'+bn(CHAPTERS.length)+'টি · '+bn(GROUPS.length)+'টি ভাগে</b></div>'+
+    '<div class="about-row"><span>পড়ার থিম</span><b>কাগজ · সেপিয়া · রাত</b></div>'+
+    '<p class="body" style="margin-top:16px">এটি বইটির ডিজাইন প্রিভিউ — অধ্যায়ের কাঠামো বই অনুযায়ী সাজানো, ভিতরে নমুনা অংশ দেওয়া আছে। পুরো বইয়ের লেখা বসালে একই সাজে সব অধ্যায় পড়া যাবে।</p>');
+});
+
+/* ---------- init ---------- */
+$('searchIcon').innerHTML=I.search; $('searchIcon2').innerHTML=I.search;
+$('metaChapters').textContent=bn(CHAPTERS.length);
+renderJourney(); renderContinue(); renderGroups(); renderHomeGroups(); goto('home');
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ closeSheet(); if($('reader').classList.contains('open')) closeReader(); }
+  else if(e.key==='ArrowRight') goSibling(1);
+  else if(e.key==='ArrowLeft') goSibling(-1);
+});
+</script>
+</body>
+</html>
